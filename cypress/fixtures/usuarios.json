@@ -1,0 +1,22 @@
+{
+  "padrao": {
+    "username": "standard_user",
+    "password": "secret_sauce"
+  },
+  "bloqueado": {
+    "username": "locked_out_user",
+    "password": "secret_sauce"
+  },
+  "comProblema": {
+    "username": "problem_user",
+    "password": "secret_sauce"
+  },
+  "lento": {
+    "username": "performance_glitch_user",
+    "password": "secret_sauce"
+  },
+  "senhaErrada": {
+    "username": "standard_user",
+    "password": "senha_errada"
+  }
+}

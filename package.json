@@ -1,0 +1,16 @@
+{
+  "name": "cypress-treino",
+  "version": "1.0.0",
+  "description": "Repositório de treino de QA Automation com Cypress (Sauce Demo + API)",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "cy:exemplos": "cypress run --spec 'cypress/e2e/00-exemplos/**/*.cy.js'",
+    "cy:exercicios": "cypress run --spec 'cypress/e2e/01-exercicios/**/*.cy.js'"
+  },
+  "devDependencies": {
+    "cypress": "^16.6.0"
+  }
+}

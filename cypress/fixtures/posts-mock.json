@@ -1,0 +1,4 @@
+[
+  { "userId": 1, "id": 1, "title": "Post falso vindo da fixture", "body": "Esse dado nunca saiu do servidor." },
+  { "userId": 1, "id": 2, "title": "Outro post falso", "body": "Usado nos exercícios de cy.intercept." }
+]

@@ -1,0 +1,30 @@
+# Roda os testes automaticamente no GitHub a cada push ou pull request.
+# Depois de subir o repo, veja a aba "Actions" no GitHub.
+name: Cypress
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch: # permite rodar na mão pela aba Actions
+
+jobs:
+  cypress:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Rodar os testes do Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          browser: chrome
+          # No começo, roda só os exemplos (os exercícios vazios passariam sem testar nada).
+          # Quando terminar os exercícios, troque por: spec: cypress/e2e/**/*.cy.js
+          spec: cypress/e2e/00-exemplos/**/*.cy.js
+
+      - name: Guardar prints dos testes que falharam
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
