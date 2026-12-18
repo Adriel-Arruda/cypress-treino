@@ -9,13 +9,12 @@ Cypress.Commands.add('getByTest', (valor) => {
   return cy.get(`[data-test="${valor}"]`)
 })
 
-// ✏️ EXERCÍCIO (Dia 3) — crie o comando cy.login(usuario, senha)
-// Ele deve: visitar '/', digitar usuário, digitar senha e clicar em entrar.
-// Dica: use o cy.getByTest de cima.
-//
-// Cypress.Commands.add('login', (usuario, senha) => {
-//   // TODO
-// })
+Cypress.Commands.add('login', (user, password) =>{
+  cy.visit('/')
+  cy.get('[data-test="username"]').type(user)
+  cy.get('[data-test="password"]').type(password, {log:false})
+  cy.get('[data-test="login-button"]').click()
+})
 
 // ⭐ DESAFIO (Dia 3) — versão com cy.session, que guarda a sessão
 // e não refaz o login em todo teste (deixa a suíte MUITO mais rápida).
@@ -27,3 +26,4 @@ Cypress.Commands.add('getByTest', (valor) => {
 //     // TODO: garanta que chegou na página de produtos
 //   })
 // })
+
