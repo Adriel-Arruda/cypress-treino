@@ -8,8 +8,8 @@
 
 import loginPage from '../../pages/LoginPage'
 import inventoryPage from '../../pages/InventoryPage'
-// TODO: import cartPage from '../../pages/CartPage'
-// TODO: import checkoutPage from '../../pages/CheckoutPage'
+import cartPage from '../../pages/CartPage'
+import checkoutPage from '../../pages/CheckoutPage'
 
 describe('Dia 4 — Compra com Page Objects', () => {
   beforeEach(() => {
@@ -18,10 +18,15 @@ describe('Dia 4 — Compra com Page Objects', () => {
 
   it('compra a mochila', () => {
     inventoryPage.adicionarAoCarrinho('sauce-labs-backpack')
-    // TODO: inventoryPage.irParaCarrinho()
-    // TODO: cartPage.irParaCheckout()
-    // TODO: checkoutPage.preencherDados(cliente)
-    // TODO: checkoutPage.finalizar()
-    // TODO: checkoutPage.validarCompraConcluida()
+    inventoryPage.irParaCarrinho()
+
+    cartPage.elementos.itens().should('have.length', 1).and('contain.text', 'Sauce Labs Backpack')
+    cartPage.irParaCheckout()
+
+    cy.fixture('cliente').then((cliente) => {
+      checkoutPage.preencherDados(cliente)
+    })
+    checkoutPage.finalizar()
+    checkoutPage.validarCompraConcluida()
   })
 })
